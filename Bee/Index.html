@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Timoh & Bee - BFF Forever</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Password Screen -->
+  <div id="password-screen">
+    <h2>🔐 Welcome to Timoh & Bee's Friendship World 💕</h2>
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="checkPassword()">Enter</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <!-- Main Content -->
+  <div id="main-content" style="display:none;">
+    <header>
+      <h1>💘 Timoh & Bee 💘</h1>
+      <p class="message">
+        Our friendship is one of the most valuable treasures in life. We love and care deeply for each other, and we truly hope this beautiful bond lasts for a lifetime. 💖
+      </p>
+    </header>
+
+    <!-- Image Upload Section -->
+    <section class="upload-section">
+      <h2>📸 Upload Your Beautiful Memories</h2>
+      <input type="file" id="image-upload" accept="image/*" multiple>
+      <div id="gallery"></div>
+    </section>
+
+    <!-- Chat Section -->
+    <section class="chat-section">
+      <h2>💬 Messages Between Timoh & Bee</h2>
+      <div id="chat-box"></div>
+
+      <div class="message-controls">
+        <select id="sender">
+          <option value="Timoh">Timoh</option>
+          <option value="Bee">Bee</option>
+        </select>
+        <input type="text" id="message-input" placeholder="Type your message...">
+        <input type="file" id="chat-image" accept="image/*">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const correctPassword = "Chiquita";
+
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      if (input === correctPassword) {
+        document.getElementById("password-screen").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+      } else {
+        document.getElementById("error").textContent = "Incorrect password. Try again.";
+      }
+    }
+
+    // Display uploaded images
+    document.getElementById("image-upload").addEventListener("change", function(event) {
+      const files = event.target.files;
+      const gallery = document.getElementById("gallery");
+      for (let file of files) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          img.className = "uploaded-image";
+          gallery.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function sendMessage() {
+      const sender = document.getElementById("sender").value;
+      const message = document.getElementById("message-input").value.trim();
+      const imageFile = document.getElementById("chat-image").files[0];
+      const chatBox = document.getElementById("chat-box");
+
+      const msgDiv = document.createElement("div");
+      msgDiv.classList.add("message-bubble", sender === "Timoh" ? "timoh" : "bee");
+
+      if (message) {
+        const msgText = document.createElement("p");
+        msgText.innerHTML = `<strong>${sender}:</strong> ${message}`;
+        msgDiv.appendChild(msgText);
+      }
+
+      if (imageFile) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          img.className = "chat-image";
+          msgDiv.appendChild(img);
+        };
+        reader.readAsDataURL(imageFile);
+      }
+
+      if (message || imageFile) {
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        document.getElementById("message-input").value = "";
+        document.getElementById("chat-image").value = "";
+      }
+    }
+  </script>
+</body>
+</html>

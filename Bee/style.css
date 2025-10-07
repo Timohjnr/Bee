@@ -1,0 +1,135 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom right, pink, red);
+  color: #fff;
+}
+
+#password-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  background: #ffe6f0;
+  color: #d1005d;
+}
+
+#password-screen input {
+  padding: 10px;
+  font-size: 16px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#password-screen button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: hotpink;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+}
+
+header h1 {
+  font-size: 3em;
+  margin: 0;
+  text-shadow: 2px 2px 4px #000;
+}
+
+.message {
+  font-size: 1.2em;
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.upload-section, .chat-section {
+  margin: 30px auto;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.uploaded-image {
+  width: 150px;
+  margin: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #fff;
+}
+
+#chat-box {
+  height: 350px;
+  overflow-y: auto;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin-bottom: 10px;
+}
+
+.message-bubble {
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-radius: 12px;
+  max-width: 75%;
+  clear: both;
+}
+
+.timoh {
+  background-color: #ff4d4d;
+  text-align: left;
+  float: left;
+}
+
+.bee {
+  background-color: #ff99cc;
+  text-align: right;
+  float: right;
+}
+
+.chat-section select,
+.chat-section input[type="text"],
+.chat-section input[type="file"] {
+  padding: 10px;
+  margin: 5px 0;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+}
+
+.chat-section button {
+  padding: 10px;
+  width: 100%;
+  border: none;
+  background-color: deeppink;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.chat-image {
+  max-width: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px #fff;
+}
+
+.message-controls {
+  display: flex;
+  flex-direction: column;
+}
+
